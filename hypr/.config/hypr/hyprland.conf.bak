@@ -16,7 +16,7 @@ source = ~/.config/hypr/config/colors.conf
 
 # See https://wiki.hypr.land/Configuring/Monitors/
 # monitor=,preferred,auto,auto
-monitor = eDP-1, 1920x1080@120, 0x0, 1
+monitor = eDP-1, 1920x1080@110, 0x0, 1
 # monitor=eDP-1, disable
 
 ###################
@@ -27,7 +27,7 @@ monitor = eDP-1, 1920x1080@120, 0x0, 1
 
 # Set programs that you use
 # $terminal = alacritty
-$terminal = ghostty
+$terminal = kitty
 $fileManager = nautilus
 $menu = fuzzel
 $screenlock = hyprlock
@@ -46,9 +46,15 @@ $shot-screen = grimblast copy output
 # Or execute your favorite apps at launch like this:
 
 exec-once = hypridle 
-exec-once = nm-applet
-exec-once = walt random
-exec-once = hyprpaper
+exec-once = nm-appletwalt
+exec-once = awww-daemon
+# exec-once = walt random
+# exec-once = hyprpaper
+exec-once = hyprctl setcursor Breeze_Dark 26
+exec-once = matuwall --daemon
+# exec-once = waybar
+# exec-once = waypaper --restore
+# exec-once = ags run
 exec-once = colorshell
 exec-once = systemctl --user start hyprpolkitagent
 exec-once = wl-paste --watch cliphist store
@@ -126,9 +132,9 @@ decoration {
 
     # https://wiki.hypr.land/Configuring/Variables/#blur
     blur {
-        enabled = false
-        size = 3
-        passes = 3
+        enabled = true
+        size = 2
+        passes = 2
 
         vibrancy = 0.1696
     }
@@ -385,6 +391,7 @@ bind = $mainMod, R, exec, rofi -show drun
 #Reload Colorshell
 # bind = $mainMod, B, exec, pkill waybar && waybar
 bind = $mainMod, B, exec, pkill colorshell; sleep 1; colorshell
+# bind = $mainMod, B, exec, ags quit; sleep 1; ags run
 
 #Reload hyprland config
 bind = $mainMod Shift, C, exec, hyprctl reload
@@ -399,34 +406,66 @@ bind = Alt Shift, S, exec, slurp1
 
 windowrule {
     name = opacity
-    match:class = ^(code)$|^(com.mitchellh.ghostty)$
+    match:class = ^(code)$|^(com.mitchellh.ghostty)$|^(kitty)|^(org.gnome.Nautilus)
     opacity = 0.9
 }
 
 windowrule {
     name = pip-float
-    match:initial_title = ^(Picture in picture)$
-    
+    match:initial_title = ^(Picture in picture)$ | ^(zoom_linux_float_video_window) |^(Picture-in-Picture)
+    match:title = ^(Picture-in-Picture)
     float = true
     pin = true
     opacity = 1.0
     # no_focus = true
 }
 
-bind = $mainMod SHIFT, D, exec, $terminal --class=com.walt -e walt
-bind = $mainMod CTRL, D, exec, walt gui
-bind = $mainMod, D, exec, walt random
 
-windowrule{
-    name = walt
-    float = true
-    # match:class = ^(com\xrene\.ghostty\.walt)$
-    # match:class = ^(walt)$|.*ghostty\.walt$|^(com.mitchellh.ghostty\.walt)$|com.mitchellh.ghostty
-    match:class = ^(com.walt)$|^(walt)$
-    size = 900 600
-    center = true
-}
 
-# windowrulev2 = float, class:^(com\.mitchellh\.ghostty\.walt)$
-# windowrulev2 = size 900 600, class:^(com\.mitchellh\.ghostty\.walt)$
-# windowrulev2 = center, class:^(com\.mitchellh\.ghostty\.walt)$
+# Walt
+# bind = $mainMod SHIFT, D, exec, $terminal --class=com.walt -e walt
+# bind = $mainMod CTRL, D, exec, walt gui
+# bind = $mainMod, D, exec, walt random
+
+# Matuwall
+bind = $mainMod SHIFT, D, exec, matuwall --toggle
+
+# Waypaper
+# bind = $mainMod SHIFT, D, exec, waypaper
+
+# windowrule{
+#     name = waypaper
+#     float = true
+#     # match:class = ^(com\xrene\.ghostty\.walt)$
+#     # match:class = ^(walt)$|.*ghostty\.walt$|^(com.mitchellh.ghostty\.walt)$|com.mitchellh.ghostty
+#     match:class = ^(com.waypaper)$|^(waypaper)$
+#     size = 900 600
+#     center = true
+# }
+
+bind = $mainMod SHIFT, S, exec, slurp
+bind =, Print, exec, grim -g "$(slurp)" - | wl-copy && wl-paste > ~/Pictures/Screenshots/Screenshot-$(date +%F_%T).png | dunstify "Screenshot of the region taken" -t 1000 # screenshot of a region 
+bind = SHIFT, Print, exec, grim - | wl-copy && wl-paste > ~/Pictures/Screenshots/Screenshot-$(date +%F_%T).png | dunstify "Screenshot of whole screen taken" -t 1000 # screenshot of the whole screen
+ 
+# env = HYPRCURSOR_THEME,Bibata-Modern-Ice  # Replace Bibata-Modern-Ice with the name of the theme you downloaded
+# env = HYPRCURSOR_SIZE,24                  # Replace 24 with your desired size
+
+# env = XCURSOR_THEME,Breeze_Dark
+# env = XCURSOR_SIZE,26
+
+# bind = $mainMod, A, submap, fastedit
+# submap = fastedit
+bind = $mainMod Shift, right, resizeactive, 10 0
+bind = $mainMod Shift, left, resizeactive, -10 0
+bind = $mainMod Shift, up, resizeactive, 0 -10
+bind= $mainMod Shift, down, resizeactive, 0 10
+# binde = , left, movefocus, l
+# binde = , right, movefocus, r
+# binde = , up, movefocus, u
+# binde = , down, movefocus, d
+# bind = SHIFT, left, movewindow, l
+# bind = SHIFT, right, movewindow, r
+# bind = SHIFT, up, movewindow, uq
+# bind = SHIFT, down, movewindow, d
+# bind = , escape, submap, reset
+# submap = reset
