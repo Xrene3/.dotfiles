@@ -1,0 +1,160 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+
+    display-drun: "󰀻";
+    display-run: "";
+    display-window: "";
+
+    matching: "fuzzy";
+    sorting-method: "fzf";
+}
+
+/**************
+ * Catppuccin *
+ **************/
+
+* {
+    font: "JetBrainsMono Nerd Font SemiBold 11";
+
+    bg:         #11111b;
+    surface:    #1e1e2e;
+    hover:      #313244;
+    selected:   #45475a;
+
+    text:       #f5f5ff;
+    muted:      #bac2de;
+
+    blue:       #89b4fa;
+    purple:     #cba6f7;
+
+    border:     #89b4fa;
+}
+
+/**************
+ * Window
+ **************/
+
+window {
+    location: center;
+    width: 760px;
+
+    background-color: @bg;
+
+    border: 2px;
+    border-color: @border;
+    border-radius: 18px;
+}
+
+mainbox {
+    spacing: 18px;
+    padding: 18px;
+    children: [ inputbar, listview ];
+}
+
+/**************
+ * Search
+ **************/
+
+inputbar {
+    background-color: @surface;
+    border-radius: 14px;
+    padding: 14px;
+
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @purple;
+    margin: 0px 10px;
+}
+
+entry {
+    background-color: transparent;
+
+    placeholder: "Search applications...";
+    placeholder-color: @muted;
+
+    text-color: @text;
+}
+
+/**************
+ * Grid
+ **************/
+
+listview {
+    columns: 5;
+    lines: 3;
+
+    spacing: 14px;
+
+    scrollbar: false;
+    cycle: true;
+    dynamic: true;
+    fixed-columns: true;
+}
+
+/**************
+ * Cards
+ **************/
+
+element {
+    orientation: vertical;
+
+    padding: 14px;
+    spacing: 10px;
+
+    border-radius: 14px;
+
+    children: [
+        element-icon,
+        element-text
+    ];
+}
+
+/* Remove alternating colors */
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+}
+
+/* Selected card */
+
+element selected.normal,
+element selected.alternate {
+    background-color: @selected;
+
+    border: 2px;
+    border-color: @blue;
+}
+
+/**************
+ * Icons
+ **************/
+
+element-icon {
+    background-color: transparent;
+    size: 56px;
+    horizontal-align: 0.5;
+}
+
+/**************
+ * Text
+ **************/
+
+element-text {
+    background-color: transparent;
+    horizontal-align: 0.5;
+
+    text-color: @text;
+}
+
+element selected element-text {
+    text-color: #ffffff;
+}
+
+element-text highlight {
+    text-color: @purple;
+}
