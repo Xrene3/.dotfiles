@@ -68,14 +68,15 @@ hl.monitor({
     output = "eDP-1",
     mode = "1920x1080@120",
     position = "0x0",
-    scale = 1,
+    scale = 1.33,
+    vrr = true,
 })
 
 -------------------
 --- MY PROGRAMS ---
 -------------------
 
-local terminal = "kitty"
+local terminal = "ghostty"
 local fileManager = "nautilus"
 local menu = "fuzzel"
 local screenlock = "hyprlock"
@@ -95,9 +96,11 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("hyprctl setcursor Breeze_Dark 26")
     hl.exec_cmd("matuwall --daemon")
-    hl.exec_cmd("colorshell")
+    -- hl.exec_cmd("colorshell")
+    hl.exec_cmd("wayle shell")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("wl-paste --watch cliphist store")
+    hl.exec_cmd("cpupower frequency-set -u 2.10GHz")
 end)
 
 -----------------------------
@@ -150,7 +153,7 @@ hl.config({
 
         blur = {
             enabled = true,
-            size = 2,
+            size = 3,
             passes = 2,
             vibrancy = 0.1696,
         },
@@ -361,6 +364,8 @@ hl.config({
         follow_mouse = 2,
         float_switch_override_focus = 0,
         sensitivity = 0,
+        accel_profile = flat, --adaptive
+        force_no_accel = false,
 
         touchpad = {
             natural_scroll = false,
@@ -393,7 +398,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + V", hl.dsp.window.float())
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("wlogout"))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(screenlock))
+-- hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(screenlock))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 
@@ -402,7 +407,6 @@ hl.bind(secondMod .. " + LEFT", hl.dsp.focus({ direction = "left" }))
 hl.bind(secondMod .. " + RIGHT", hl.dsp.focus({ direction = "right" }))
 hl.bind(secondMod .. " + UP", hl.dsp.focus({ direction = "up" }))
 hl.bind(secondMod .. " + DOWN", hl.dsp.focus({ direction = "down" }))
-
 -- Switch workspaces
 for i = 1, 10 do
     local key = i % 10
@@ -580,11 +584,12 @@ hl.window_rule({
 })
 
 hl.layer_rule({
-    name = "blur-waybar-launcher",
+    name = "wayle-blur",
     match = {
-        namespace = "(waybar|launcher)",
+        namespace = "^wayle-bar-eDP-1$",
     },
     blur = true,
+    ignore_alpha = 0.1,
 })
 
 -------------------
@@ -598,10 +603,10 @@ hl.bind(
 )
 
 -- Reload Colorshell
-hl.bind(
-    mainMod .. " + B",
-    hl.dsp.exec_cmd("pkill colorshell; sleep 1; colorshell")
-)
+-- hl.bind(
+--     mainMod .. " + B",
+--     hl.dsp.exec_cmd("pkill colorshell; sleep 1; colorshell")
+-- )
 
 -- Reload Hyprland config
 hl.bind(
@@ -620,15 +625,15 @@ hl.window_rule({
     match = {
         class = "^(code)$|^(com.mitchellh.ghostty)$|^(kitty)|^(org.gnome.Nautilus)",
     },
-    opacity = 0.9,
+    opacity = 0.92,
 })
 
 -- Picture-in-picture
 hl.window_rule({
     name = "pip-float",
     match = {
-        initial_title = "^(Picture in picture)$ | ^(zoom_linux_float_video_window) |^(Picture-in-Picture)",
-        title = "^(Picture-in-Picture)",
+        initial_title = "^(Picture in picture)$ | ^(zoom_linux_float_video_window) |^(Picture-in-Picture) |^(Discord Popout)$",
+        -- title = "^(Picture-in-Picture)",  --commented out cause it tries to match title of Picture-in-Picture which doesnt include discord
     },
     float = true,
     pin = true,
@@ -682,3 +687,18 @@ hl.bind(
     hl.dsp.window.resize({ x = 0, y = 10, relative = true }),
     { repeating = true }
 )
+
+hl.bind(
+    mainMod .. " + SHIFT + escape ",
+    hl.dsp.exec_cmd("wayle panel settings")
+)
+
+-- hl.bind(XF86MonBrightnessUp, hl.dsp.exec_cmd("brightnessctl s 10%+"))
+-- q
+
+
+
+hl.device({
+    name = "at-translated-set-2-keyboard",
+    enabled = true,
+})

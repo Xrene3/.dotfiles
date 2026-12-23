@@ -1,0 +1,6 @@
+# Wayle configuration file
+
+imports = ["./matugen/colors.toml"]
+
+[styling]
+theme-provider = "wayle"

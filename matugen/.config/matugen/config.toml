@@ -1,0 +1,16 @@
+[config]
+
+[config.wallpaper]
+command = "awww img '{{ image }}'"
+set = true
+
+[templates.hyprland]
+input_path = "~/.config/matugen/templates/hyprland.conf"
+output_path = "~/.config/hypr/config/colors.conf"
+post_hook = "hyprctl reload"
+
+[templates.wayle]
+input_path = "~/.config/matugen/templates/wayle.toml"
+output_path = "~/.config/wayle/matugen/colors.toml"
+
+post_hook = "notify-send Updated Colors"

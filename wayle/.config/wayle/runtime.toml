@@ -1,0 +1,29 @@
+[[bar.layout]]
+monitor = "*"
+show = true
+left = [
+    "hyprland-workspaces",
+    "media",
+    "cava",
+]
+center = ["clock"]
+right = [
+    "systray",
+    "network",
+    "microphone",
+    "volume",
+    "notifications",
+    "dashboard",
+]
+
+[modules.hyprland-workspaces]
+display-mode = "none"
+app-icons-show = true
+app-icons-dedupe = false
+border-show = true
+
+[wallpaper]
+engine-enabled = false
+cycling-enabled = true
+cycling-directory = "/home/xrene/Pictures/Wallpapers/73e65e8d76666d768a5659f4159bd4fe_1983892331730645598.webp"
+cycling-same-image = true
